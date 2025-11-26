@@ -1,0 +1,27 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: career-site-frontend
+  namespace: frontend-cluster
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: career-site-frontend
+  template:
+    metadata:
+      labels:
+        app: career-site-frontend
+    spec:
+      containers:
+      - name: career-site-frontend
+        image: ghcr.io/prod-b2b-ggj-platform/career-site-frontend:10.0.0.1
+        ports:
+        - containerPort: 3021
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
